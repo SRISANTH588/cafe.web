@@ -1071,8 +1071,8 @@ function showAddItemModal(category) {
     const titles = {
         coffee: 'Add Tiffin Item',
         tea: 'Add Tea Item',
-        
-        maska: 'Add Food Item'
+        maska: 'Add Food Item',
+        cigarette: 'Add Cigarette Item'
     };
     document.getElementById('modalTitle').textContent = titles[category] || 'Add Custom Item';
     document.getElementById('addItemModal').style.display = 'flex';
@@ -1106,10 +1106,11 @@ function addCustomItem() {
 
 // Load custom items
 function loadCustomItems() {
-    const categories = ['coffee', 'tea', 'maska'];
+    const categories = ['coffee', 'tea', 'maska', 'cigarette'];
     
     categories.forEach(category => {
         const container = document.getElementById(`custom${category.charAt(0).toUpperCase() + category.slice(1)}`);
+        if (!container) return;
         const categoryItems = customItems.filter(item => item.category === category);
         
         container.innerHTML = categoryItems.map(item => `
