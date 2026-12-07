@@ -1069,7 +1069,6 @@ function loadStockStatus() {
 function showAddItemModal(category) {
     currentCategory = category;
     const titles = {
-        coffee: 'Add Tiffin Item',
         tea: 'Add Tea Item',
         maska: 'Add Food Item',
         cigarette: 'Add Cigarette Item'
@@ -1106,7 +1105,7 @@ function addCustomItem() {
 
 // Load custom items
 function loadCustomItems() {
-    const categories = ['coffee', 'tea', 'maska', 'cigarette'];
+    const categories = ['tea', 'maska', 'cigarette'];
     
     categories.forEach(category => {
         const container = document.getElementById(`custom${category.charAt(0).toUpperCase() + category.slice(1)}`);
