@@ -4,14 +4,21 @@
 // =============================================
 const SYNC_URL = 'https://script.google.com/macros/s/AKfycbz564SK2y9vkJF2ajmAydPCq2yprI_F2Jl4lsvW2-7_7PoM6O_3r4aYkTudZMmVocka/exec';
 
-// Save current payment to Google Sheet
+// Save current payment to Google Apps Script so payment.html can fetch it
 async function saveCurrentPayment(orderData) {
     localStorage.setItem('currentPayment', JSON.stringify(orderData));
     try {
-        const payload = encodeURIComponent(JSON.stringify(orderData));
-        new Image().src = SYNC_URL + '?data=' + payload;
+        await fetch(SYNC_URL, {
+            method: 'POST',
+            mode: 'no-cors',
+            headers: { 'Content-Type': 'application/json' },
+            body: JSON.stringify({ currentPayment: orderData, timestamp: Date.now() })
+        });
     } catch(e) {
-        console.log('Sync failed');
+        try {
+            const payload = encodeURIComponent(JSON.stringify(orderData));
+            new Image().src = SYNC_URL + '?data=' + payload;
+        } catch(e2) {}
     }
 }
 
@@ -479,12 +486,9 @@ function confirmOrder(paymentMethod) {
                 cafeName: localStorage.getItem('cafeName') || 'SLV TIFFINS VIJAYAWADA'
             };
             
-            // Save to localStorage for the payment page
-            localStorage.setItem('currentPayment', JSON.stringify(orderData));
+            // Send to Apps Script so payment.html at GitHub Pages can fetch it
             saveCurrentPayment(orderData);
-            saveOrder(order);
-            
-            showNotification('Payment data updated! Check payment window.', 'success');
+            showNotification('📱 Online order sent to payment screen!', 'success');
         }
     } else {
         createOrder(paymentMethod, total);
